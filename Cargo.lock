@@ -1350,6 +1350,7 @@ dependencies = [
  "byteorder",
  "flate2",
  "hematite-nbt",
+ "mchprs_blocks",
  "mchprs_proc_macros",
  "mchprs_text",
  "serde",
