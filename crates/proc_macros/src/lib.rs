@@ -4,16 +4,6 @@ use syn::{parse::Parse, parse_macro_input, DeriveInput, LitStr, Token};
 mod block_attribs;
 mod mc_data;
 
-#[proc_macro_derive(BlockProperty)]
-pub fn derive_block_property(input: TokenStream) -> TokenStream {
-    let input = parse_macro_input!(input as DeriveInput);
-
-    match block_attribs::create_block_property_impl(input) {
-        Ok(ts) => ts,
-        Err(err) => err.to_compile_error().into(),
-    }
-}
-
 #[proc_macro_derive(BlockTransform)]
 pub fn derive_block_transform(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
