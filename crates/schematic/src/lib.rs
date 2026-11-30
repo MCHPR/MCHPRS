@@ -341,30 +341,30 @@ pub fn save_schematic(path: &Path, clipboard: &WorldEditClipboard) -> Result<()>
 
     let mut data = Vec::new();
     let mut pallette = Vec::new();
+    let mut palette_idx_by_state_id = FxHashMap::default();
     for y_offset in (0..size_y).map(|y| y * size_z * size_x) {
         for z_offset in (0..size_z).map(|z| z * size_x) {
             for x in 0..size_x {
                 let entry = blocks.get_entry((y_offset + z_offset + x) as usize);
                 let block = Block::from_id(entry);
 
-                let name = block.get_name();
-                let props = block.properties();
-                let full_name = if !props.is_empty() {
-                    let props_strs: Vec<String> = props
-                        .iter()
-                        .map(|(name, val)| format!("{}={}", name, val))
-                        .collect();
-                    format!("{}[{}]", name, props_strs.join(","))
-                } else {
-                    name.to_owned()
-                };
-                let mut idx = if let Some(idx) = pallette.iter().position(|s| *s == full_name) {
-                    idx
-                } else {
-                    let idx = pallette.len();
-                    pallette.push(full_name);
-                    idx
-                };
+                let mut idx = *palette_idx_by_state_id
+                    .entry(block.get_id())
+                    .or_insert_with(|| {
+                        let name = block.get_name();
+                        let props = block.properties();
+                        let full_name = if !props.is_empty() {
+                            let props_strs: Vec<String> = props
+                                .iter()
+                                .map(|(name, val)| format!("{}={}", name, val))
+                                .collect();
+                            format!("{}[{}]", name, props_strs.join(","))
+                        } else {
+                            name.to_owned()
+                        };
+                        pallette.push(full_name);
+                        pallette.len() - 1
+                    });
 
                 loop {
                     let mut temp = (idx & 0b1111_1111) as u8;
