@@ -2,7 +2,7 @@ use mchprs_proc_macros::protocol_id;
 
 use super::{Block, BlockDirection, BlockTransform, FlipDirection};
 
-#[derive(Copy, Clone, Debug, PartialEq, Eq, BlockTransform)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub struct Repeater {
     pub delay: u8,
     pub facing: BlockDirection,
@@ -48,7 +48,7 @@ impl ComparatorMode {
     }
 }
 
-#[derive(Copy, Clone, Debug, PartialEq, Eq, Default, BlockTransform)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Default)]
 pub struct Comparator {
     pub facing: BlockDirection,
     pub mode: ComparatorMode,
@@ -71,23 +71,6 @@ pub enum LeverFace {
     #[default]
     Wall,
     Ceiling,
-}
-
-#[derive(Copy, Clone, Debug, PartialEq, Eq, Default, BlockTransform)]
-pub struct Lever {
-    pub face: LeverFace,
-    pub facing: BlockDirection,
-    pub powered: bool,
-}
-
-impl Lever {
-    pub fn new(face: LeverFace, facing: BlockDirection, powered: bool) -> Lever {
-        Lever {
-            face,
-            facing,
-            powered,
-        }
-    }
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Default)]
