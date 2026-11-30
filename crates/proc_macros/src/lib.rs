@@ -1,18 +1,7 @@
 use proc_macro::TokenStream;
-use syn::{parse::Parse, parse_macro_input, DeriveInput, LitStr, Token};
+use syn::{parse::Parse, parse_macro_input, LitStr, Token};
 
-mod block_attribs;
 mod mc_data;
-
-#[proc_macro_derive(BlockTransform)]
-pub fn derive_block_transform(input: TokenStream) -> TokenStream {
-    let input = parse_macro_input!(input as DeriveInput);
-
-    match block_attribs::create_block_transform_impl(input) {
-        Ok(ts) => ts,
-        Err(err) => err.to_compile_error().into(),
-    }
-}
 
 #[proc_macro]
 pub fn block_id(input: TokenStream) -> TokenStream {
