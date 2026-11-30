@@ -1,19 +1,17 @@
 //! This implements Sponge Schematic Specification ver. 2
 //! https://github.com/SpongePowered/Schematic-Specification/blob/master/versions/schematic-2.md
 
-use anyhow::{bail, Context, Result};
-use itertools::Itertools;
+use anyhow::{anyhow, bail, Result};
 use mchprs_blocks::block_entities::BlockEntity;
+use mchprs_blocks::block_state::{BlockState, BlockStateError};
 use mchprs_blocks::blocks::Block;
 use mchprs_blocks::BlockPos;
 use mchprs_world::storage::PalettedBitBuffer;
 use mchprs_world::{World, MC_DATA_VERSION};
-use regex::Regex;
 use rustc_hash::FxHashMap;
 use serde::Serialize;
 use std::fs::{self, File};
 use std::path::Path;
-use std::sync::LazyLock;
 
 #[derive(Clone, Debug)]
 pub struct WorldEditClipboard {
@@ -127,26 +125,13 @@ macro_rules! nbt_as {
     };
 }
 
-fn parse_block(str: &str) -> Option<Block> {
-    static RE: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"(?:minecraft:)?([a-z_]+)(?:\[([a-z=,0-9]+)\])?").unwrap());
-    let captures = RE.captures(str)?;
-    let mut block_name = captures.get(1)?.as_str().to_owned();
-    if !block_name.contains(':') {
-        block_name.insert_str(0, "minecraft:");
+fn parse_block(str: &str) -> Result<Block, BlockStateError<'_>> {
+    let state = BlockState::parse(str)?;
+    let mut block = state.default_block().unwrap_or(Block::Air);
+    for (name, value) in state.properties {
+        block.set_property(name, value);
     }
-    let mut block = Block::from_name(&block_name).unwrap_or(Block::Air);
-    if let Some(properties_match) = captures.get(2) {
-        let properties: FxHashMap<&str, &str> = properties_match
-            .as_str()
-            .split(&[',', '='][..])
-            .tuples()
-            .collect();
-        for (name, value) in properties {
-            block.set_property(name, value);
-        }
-    }
-    Some(block)
+    Ok(block)
 }
 
 pub fn load_schematic(path: &Path) -> Result<WorldEditClipboard> {
@@ -179,7 +164,7 @@ fn read_block_container(
     let mut palette: FxHashMap<u32, u32> = FxHashMap::default();
     for (k, v) in nbt_palette {
         let id = *nbt_as!(v, Value::Int) as u32;
-        let block = parse_block(k).with_context(|| format!("error parsing block: {}", k))?;
+        let block = parse_block(k).map_err(|err| anyhow!("error parsing block: {k}: {err}"))?;
         palette.insert(id, block.get_id());
     }
 

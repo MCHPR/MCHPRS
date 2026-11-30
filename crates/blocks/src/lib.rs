@@ -1,5 +1,5 @@
 pub mod block_entities;
-mod block_state;
+pub mod block_state;
 pub mod blocks;
 mod generated;
 pub mod items;
