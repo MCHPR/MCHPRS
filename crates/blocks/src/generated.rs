@@ -1109,7 +1109,13 @@ impl Block {
             }) => match name {
                 "east" => value.parse().map(|parsed| *east = parsed).is_ok(),
                 "north" => value.parse().map(|parsed| *north = parsed).is_ok(),
-                "power" => value.parse().map(|parsed| *power = parsed).is_ok(),
+                "power" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *power = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "south" => value.parse().map(|parsed| *south = parsed).is_ok(),
                 "west" => value.parse().map(|parsed| *west = parsed).is_ok(),
                 _ => false,
@@ -1206,7 +1212,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1214,7 +1226,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1222,7 +1240,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1230,7 +1254,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1238,7 +1268,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1246,7 +1282,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1254,7 +1296,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1262,7 +1310,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1270,7 +1324,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1278,7 +1338,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1286,7 +1352,13 @@ impl Block {
                 rotation,
                 waterlogged,
             } => match name {
-                "rotation" => value.parse().map(|parsed| *rotation = parsed).is_ok(),
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
@@ -1325,7 +1397,13 @@ impl Block {
                 locked,
                 powered,
             }) => match name {
-                "delay" => value.parse().map(|parsed| *delay = parsed).is_ok(),
+                "delay" => match value.parse::<u8>() {
+                    Ok(parsed @ 1..=4) => {
+                        *delay = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
                 "locked" => value.parse().map(|parsed| *locked = parsed).is_ok(),
                 "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
@@ -1365,12 +1443,24 @@ impl Block {
                 pickles,
                 waterlogged,
             } => match name {
-                "pickles" => value.parse().map(|parsed| *pickles = parsed).is_ok(),
+                "pickles" => match value.parse::<u8>() {
+                    Ok(parsed @ 1..=4) => {
+                        *pickles = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
                 _ => false,
             },
             Block::Target { power } => match name {
-                "power" => value.parse().map(|parsed| *power = parsed).is_ok(),
+                "power" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *power = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 _ => false,
             },
             Block::OakPressurePlate { powered } => match name {
@@ -1426,7 +1516,13 @@ impl Block {
                 _ => false,
             },
             Block::Cake { bites } => match name {
-                "bites" => value.parse().map(|parsed| *bites = parsed).is_ok(),
+                "bites" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=6) => {
+                        *bites = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 _ => false,
             },
             Block::Barrel { facing, open } => match name {
@@ -1460,11 +1556,23 @@ impl Block {
             },
             Block::Cauldron => false,
             Block::WaterCauldron { level } => match name {
-                "level" => value.parse().map(|parsed| *level = parsed).is_ok(),
+                "level" => match value.parse::<u8>() {
+                    Ok(parsed @ 1..=3) => {
+                        *level = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 _ => false,
             },
             Block::Composter { level } => match name {
-                "level" => value.parse().map(|parsed| *level = parsed).is_ok(),
+                "level" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=8) => {
+                        *level = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 _ => false,
             },
             Block::WhiteConcrete => false,
@@ -1552,7 +1660,13 @@ impl Block {
                 powered,
             } => match name {
                 "instrument" => value.parse().map(|parsed| *instrument = parsed).is_ok(),
-                "note" => value.parse().map(|parsed| *note = parsed).is_ok(),
+                "note" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=24) => {
+                        *note = parsed;
+                        true
+                    }
+                    _ => false,
+                },
                 "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
                 _ => false,
             },

@@ -423,8 +423,22 @@ fn generate_set_property(blocks: &[ProcessedBlock]) -> TokenStream {
         let prop_arms = block.props.iter().map(|prop| {
             let name = &prop.name;
             let name_ident = ident(&prop.name);
-            quote! {
-                #name => value.parse().map(|parsed| *#name_ident = parsed).is_ok(),
+            if prop.ty == "u8" {
+                let min = Literal::u8_unsuffixed(prop.u8_offset);
+                let max = Literal::u8_unsuffixed(prop.u8_offset + prop.num_values as u8 - 1);
+                quote! {
+                    #name => match value.parse::<u8>() {
+                        Ok(parsed @ #min..=#max) => {
+                            *#name_ident = parsed;
+                            true
+                        }
+                        _ => false,
+                    },
+                }
+            } else {
+                quote! {
+                    #name => value.parse().map(|parsed| *#name_ident = parsed).is_ok(),
+                }
             }
         });
         quote! {
