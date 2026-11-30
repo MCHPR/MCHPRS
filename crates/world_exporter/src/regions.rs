@@ -31,10 +31,10 @@ fn encode_section(section: &ChunkSection) -> HashMap<String, nbt::Value> {
     for block in buffer.palette() {
         let block = Block::from_id(*block);
         let name = block.get_name();
-        let props = block.properties();
-        let props = props
-            .iter()
-            .map(|(name, val)| (name.to_string(), nbt::Value::String(val.to_string())))
+        let props = block
+            .properties()
+            .into_iter()
+            .map(|(name, val)| (name.to_string(), nbt::Value::String(val)))
             .collect();
         let entry = nbt::Value::Compound(map! {
             "Name" => nbt::Value::String(name.to_string()),

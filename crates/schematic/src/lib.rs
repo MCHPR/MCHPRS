@@ -137,12 +137,14 @@ fn parse_block(str: &str) -> Option<Block> {
     }
     let mut block = Block::from_name(&block_name).unwrap_or(Block::Air);
     if let Some(properties_match) = captures.get(2) {
-        let properties = properties_match
+        let properties: FxHashMap<&str, &str> = properties_match
             .as_str()
             .split(&[',', '='][..])
             .tuples()
             .collect();
-        block.set_properties(properties);
+        for (name, value) in properties {
+            block.set_property(name, value);
+        }
     }
     Some(block)
 }
@@ -351,18 +353,7 @@ pub fn save_schematic(path: &Path, clipboard: &WorldEditClipboard) -> Result<()>
                 let mut idx = *palette_idx_by_state_id
                     .entry(block.get_id())
                     .or_insert_with(|| {
-                        let name = block.get_name();
-                        let props = block.properties();
-                        let full_name = if !props.is_empty() {
-                            let props_strs: Vec<String> = props
-                                .iter()
-                                .map(|(name, val)| format!("{}={}", name, val))
-                                .collect();
-                            format!("{}[{}]", name, props_strs.join(","))
-                        } else {
-                            name.to_owned()
-                        };
-                        pallette.push(full_name);
+                        pallette.push(block.to_string());
                         pallette.len() - 1
                     });
 

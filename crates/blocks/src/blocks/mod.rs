@@ -1,7 +1,7 @@
 mod props;
 
 pub use crate::generated::Block;
-use crate::{BlockDirection, BlockFacing, BlockProperty};
+use crate::{BlockDirection, BlockFacing};
 use mchprs_proc_macros::BlockTransform;
 pub use props::*;
 
