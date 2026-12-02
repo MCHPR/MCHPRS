@@ -188,6 +188,15 @@ fn dump_node(f: &mut impl fmt::Write, ctx: &FmtContext<'_>) -> fmt::Result {
                 inputs.default_inputs()
             )
         }
+        NodeType::CopperBulb => {
+            write!(
+                f,
+                "copper_bulb {}, {}, {}",
+                node.state.output_strength != 0,
+                node.state.powered,
+                inputs.default_inputs()
+            )
+        }
     }?;
 
     if !node.block.is_empty() {
@@ -246,6 +255,7 @@ enum ComponentType {
     Wire,
     Constant,
     NoteBlock,
+    CopperBulb,
 }
 
 impl ComponentType {
@@ -259,6 +269,7 @@ impl ComponentType {
             ComponentType::Trapdoor => NodeType::Trapdoor,
             ComponentType::Wire => NodeType::Wire,
             ComponentType::Constant => NodeType::Constant,
+            ComponentType::CopperBulb => NodeType::CopperBulb,
             _ => panic!("not a simple type"),
         }
     }
@@ -562,6 +573,7 @@ impl<'a> Lexer<'a> {
             "wire" => TokenType::ComponentType(ComponentType::Wire),
             "constant" => TokenType::ComponentType(ComponentType::Constant),
             "note_block" => TokenType::ComponentType(ComponentType::NoteBlock),
+            "copper_bulb" => TokenType::ComponentType(ComponentType::CopperBulb),
             // Note Block Instruments
             "harp" => TokenType::Instrument(Instrument::Harp),
             "basedrum" => TokenType::Instrument(Instrument::Basedrum),
@@ -953,6 +965,19 @@ impl Parser {
                         instrument,
                         note: note as u8,
                     },
+                }
+            }
+            ComponentType::CopperBulb => {
+                let (_, lit) = self.expect_bool()?;
+                self.expect_token(&[TokenType::Comma])?;
+                let (_, powered) = self.expect_bool()?;
+                self.expect_token(&[TokenType::Comma])?;
+                let inputs = self.parse_input_list(LinkType::Default)?;
+                ast::Component {
+                    name,
+                    inputs,
+                    node_state: NodeState::copper_bulb(lit, powered),
+                    node_ty: component_ty.simple_node_type(),
                 }
             }
         })

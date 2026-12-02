@@ -306,6 +306,10 @@ pub enum Block {
         eye: bool,
         facing: BlockDirection,
     },
+    CopperBulb {
+        lit: bool,
+        powered: bool,
+    },
 }
 impl Block {
     pub fn get_name(self) -> &'static str {
@@ -456,6 +460,7 @@ impl Block {
             Block::Sand => "minecraft:sand",
             Block::StoneBricks => "minecraft:stone_bricks",
             Block::EndPortalFrame { .. } => "minecraft:end_portal_frame",
+            Block::CopperBulb { .. } => "minecraft:copper_bulb",
         }
     }
     pub fn from_name(name: &str) -> Option<Block> {
@@ -736,6 +741,10 @@ impl Block {
                 eye: false,
                 facing: BlockDirection::North,
             },
+            "minecraft:copper_bulb" => Block::CopperBulb {
+                lit: false,
+                powered: false,
+            },
             _ => return None,
         })
     }
@@ -870,20 +879,21 @@ impl Block {
             Block::Sand => Item::Sand,
             Block::StoneBricks => Item::StoneBricks,
             Block::EndPortalFrame { .. } => Item::EndPortalFrame,
-            Block::RedstoneWire(_) => Item::Redstone,
-            Block::CrimsonWallSign { .. } => Item::CrimsonSign,
-            Block::JungleWallSign { .. } => Item::JungleSign,
-            Block::RedstoneWallTorch { .. } => Item::RedstoneTorch,
-            Block::AcaciaWallSign { .. } => Item::AcaciaSign,
-            Block::DarkOakWallSign { .. } => Item::DarkOakSign,
+            Block::CopperBulb { .. } => Item::CopperBulb,
             Block::BambooWallSign { .. } => Item::BambooSign,
-            Block::CherryWallSign { .. } => Item::CherrySign,
-            Block::MangroveWallSign { .. } => Item::MangroveSign,
-            Block::SpruceWallSign { .. } => Item::SpruceSign,
-            Block::OakWallSign { .. } => Item::OakSign,
-            Block::BirchWallSign { .. } => Item::BirchSign,
+            Block::DarkOakWallSign { .. } => Item::DarkOakSign,
             Block::WarpedWallSign { .. } => Item::WarpedSign,
             Block::WaterCauldron { .. } => Item::Cauldron,
+            Block::OakWallSign { .. } => Item::OakSign,
+            Block::MangroveWallSign { .. } => Item::MangroveSign,
+            Block::SpruceWallSign { .. } => Item::SpruceSign,
+            Block::AcaciaWallSign { .. } => Item::AcaciaSign,
+            Block::CherryWallSign { .. } => Item::CherrySign,
+            Block::RedstoneWallTorch { .. } => Item::RedstoneTorch,
+            Block::JungleWallSign { .. } => Item::JungleSign,
+            Block::CrimsonWallSign { .. } => Item::CrimsonSign,
+            Block::RedstoneWire(_) => Item::Redstone,
+            Block::BirchWallSign { .. } => Item::BirchSign,
             _ => return None,
         })
     }
@@ -1061,6 +1071,7 @@ impl Block {
             Block::Sand => true,
             Block::StoneBricks => true,
             Block::EndPortalFrame { .. } => true,
+            Block::CopperBulb { .. } => true,
             _ => false,
         }
     }
@@ -1091,6 +1102,7 @@ impl Block {
             Block::GreenStainedGlass => true,
             Block::RedStainedGlass => true,
             Block::BlackStainedGlass => true,
+            Block::CopperBulb { .. } => true,
             _ => false,
         }
     }
@@ -1517,6 +1529,10 @@ impl Block {
             Block::EndPortalFrame { eye, facing } => {
                 <bool as BlockProperty>::decode(eye, &props, "eye");
                 <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
+            }
+            Block::CopperBulb { lit, powered } => {
+                <bool as BlockProperty>::decode(lit, &props, "lit");
+                <bool as BlockProperty>::decode(powered, &props, "powered");
             }
         }
     }
@@ -1945,6 +1961,10 @@ impl Block {
                 <bool as BlockProperty>::encode(*eye, &mut props, "eye");
                 <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
             }
+            Block::CopperBulb { lit, powered } => {
+                <bool as BlockProperty>::encode(*lit, &mut props, "lit");
+                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
+            }
         }
         props
     }
@@ -2366,6 +2386,10 @@ impl Block {
                 <bool as BlockTransform>::rotate(eye, amt);
                 <BlockDirection as BlockTransform>::rotate(facing, amt);
             }
+            Block::CopperBulb { lit, powered } => {
+                <bool as BlockTransform>::rotate(lit, amt);
+                <bool as BlockTransform>::rotate(powered, amt);
+            }
         }
     }
     pub fn flip(&mut self, dir: FlipDirection) {
@@ -2786,6 +2810,10 @@ impl Block {
                 <bool as BlockTransform>::flip(eye, dir);
                 <BlockDirection as BlockTransform>::flip(facing, dir);
             }
+            Block::CopperBulb { lit, powered } => {
+                <bool as BlockTransform>::flip(lit, dir);
+                <bool as BlockTransform>::flip(powered, dir);
+            }
         }
     }
     pub fn get_id(self) -> u32 {
@@ -3066,6 +3094,7 @@ impl Block {
             Block::Sand => 118,
             Block::StoneBricks => 6780,
             Block::EndPortalFrame { eye, facing } => 8191 + (!eye as u32) * 4 + (facing.get_id()),
+            Block::CopperBulb { lit, powered } => 25752 + (!lit as u32) * 2 + (!powered as u32),
         }
     }
     pub fn from_id(mut id: u32) -> Block {
@@ -3818,6 +3847,13 @@ impl Block {
                     facing: BlockDirection::from_id(((id) % 4)),
                 }
             }
+            25752..25756 => {
+                id -= 25752;
+                Block::CopperBulb {
+                    lit: (((id / 2) % 2) & 1) == 0,
+                    powered: (((id) % 2) & 1) == 0,
+                }
+            }
             _ => Block::Air,
         }
     }
@@ -4490,6 +4526,7 @@ pub enum Item {
     Sand,
     StoneBricks,
     EndPortalFrame,
+    CopperBulb,
     WoodenAxe,
     Snowball,
     TotemOfUndying,
@@ -4630,6 +4667,7 @@ impl Item {
             Item::Sand => 59,
             Item::StoneBricks => 362,
             Item::EndPortalFrame => 405,
+            Item::CopperBulb => 1403,
             Item::WoodenAxe => 878,
             Item::Snowball => 971,
             Item::TotemOfUndying => 1244,
@@ -4770,6 +4808,7 @@ impl Item {
             59 => Item::Sand,
             362 => Item::StoneBricks,
             405 => Item::EndPortalFrame,
+            1403 => Item::CopperBulb,
             878 => Item::WoodenAxe,
             971 => Item::Snowball,
             1244 => Item::TotemOfUndying,
@@ -4910,6 +4949,7 @@ impl Item {
             Item::Sand => "minecraft:sand",
             Item::StoneBricks => "minecraft:stone_bricks",
             Item::EndPortalFrame => "minecraft:end_portal_frame",
+            Item::CopperBulb => "minecraft:copper_bulb",
             Item::WoodenAxe => "minecraft:wooden_axe",
             Item::Snowball => "minecraft:snowball",
             Item::TotemOfUndying => "minecraft:totem_of_undying",
@@ -5050,6 +5090,7 @@ impl Item {
             "minecraft:sand" => Item::Sand,
             "minecraft:stone_bricks" => Item::StoneBricks,
             "minecraft:end_portal_frame" => Item::EndPortalFrame,
+            "minecraft:copper_bulb" => Item::CopperBulb,
             "minecraft:wooden_axe" => Item::WoodenAxe,
             "minecraft:snowball" => Item::Snowball,
             "minecraft:totem_of_undying" => Item::TotemOfUndying,
@@ -5278,6 +5319,7 @@ impl Item {
             Item::Sand => true,
             Item::StoneBricks => true,
             Item::EndPortalFrame => true,
+            Item::CopperBulb => true,
             Item::WoodenAxe => false,
             Item::Snowball => false,
             Item::TotemOfUndying => false,
@@ -5418,6 +5460,7 @@ impl Item {
             Item::Sand => 64,
             Item::StoneBricks => 64,
             Item::EndPortalFrame => 64,
+            Item::CopperBulb => 64,
             Item::WoodenAxe => 1,
             Item::Snowball => 16,
             Item::TotemOfUndying => 1,

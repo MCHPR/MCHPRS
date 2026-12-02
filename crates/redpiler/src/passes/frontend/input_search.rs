@@ -329,7 +329,10 @@ impl<'a, W: World> InputSearchState<'a, W> {
             Block::RedstoneWire { .. } => {
                 self.search_wire(id, pos, LinkType::Default, 0);
             }
-            Block::RedstoneLamp { .. } | Block::IronTrapdoor { .. } | Block::NoteBlock { .. } => {
+            Block::RedstoneLamp { .. }
+            | Block::IronTrapdoor { .. }
+            | Block::NoteBlock { .. }
+            | Block::CopperBulb { .. } => {
                 for face in &BlockFace::values() {
                     let neighbor_pos = pos.offset(*face);
                     let neighbor_block = self.block_lookup_cache.get_block(neighbor_pos);

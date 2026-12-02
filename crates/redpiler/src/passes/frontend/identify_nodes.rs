@@ -162,6 +162,9 @@ fn identify_block<W: World>(
         Block::Lever { powered, .. } => (NodeType::Lever, NodeState::simple(powered)),
         Block::IronTrapdoor { powered, .. } => (NodeType::Trapdoor, NodeState::simple(powered)),
         Block::RedstoneBlock => (NodeType::Constant, NodeState::ss(15)),
+        Block::CopperBulb { lit, powered } => {
+            (NodeType::CopperBulb, NodeState::copper_bulb(lit, powered))
+        }
         Block::NoteBlock {
             instrument: _,
             note,

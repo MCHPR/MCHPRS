@@ -132,45 +132,15 @@ impl DirectBackend {
     }
 
     fn set_node(&mut self, node_id: NodeId, powered: bool, new_power: u8) {
-        let node = &mut self.nodes[node_id];
-        let old_power = node.output_power;
-
-        node.changed = true;
-        node.powered = powered;
-        node.output_power = new_power;
-
-        for forward_link in self.forward_links.get(&node.fwd_link_range) {
-            let side = forward_link.side();
-            let distance = forward_link.ss();
-            let update = forward_link.node();
-
-            let update_ref = &mut self.nodes[update];
-            let inputs = if side {
-                &mut update_ref.side_inputs
-            } else {
-                &mut update_ref.default_inputs
-            };
-
-            let old_power = old_power.saturating_sub(distance);
-            let new_power = new_power.saturating_sub(distance);
-
-            if old_power == new_power {
-                continue;
-            }
-
-            // Safety: signal strength is never larger than 15
-            unsafe {
-                *inputs.ss_counts.get_unchecked_mut(old_power as usize) -= 1;
-                *inputs.ss_counts.get_unchecked_mut(new_power as usize) += 1;
-            }
-
-            update::update_node(
-                &mut self.scheduler,
-                &mut self.noteblock_info,
-                &mut self.nodes,
-                update,
-            );
-        }
+        set_node(
+            node_id,
+            powered,
+            new_power,
+            &self.forward_links,
+            &mut self.scheduler,
+            &mut self.noteblock_info,
+            &mut self.nodes,
+        );
     }
 }
 
@@ -294,16 +264,31 @@ impl JITBackend for DirectBackend {
     }
 }
 
-/// Set node for use in `update`. None of the nodes here have usable output power,
-/// so this function does not set that.
-fn set_node(node: &mut Node, powered: bool) {
-    node.powered = powered;
-    node.changed = true;
-}
+fn set_node(
+    node_id: NodeId,
+    powered: bool,
+    new_power: u8,
+    forward_links: &ForwardLinks,
+    scheduler: &mut TickScheduler,
+    noteblock_info: &mut [NoteBlockInfo],
+    nodes: &mut Nodes,
+) {
+    let node = &mut nodes[node_id];
+    let old_power = node.output_power;
 
-fn set_node_locked(node: &mut Node, locked: bool) {
-    node.locked = locked;
     node.changed = true;
+    node.powered = powered;
+    node.output_power = new_power;
+
+    update::update_outgoing(
+        node_id,
+        old_power,
+        new_power,
+        forward_links,
+        scheduler,
+        noteblock_info,
+        nodes,
+    );
 }
 
 fn schedule_tick(
@@ -384,6 +369,7 @@ impl fmt::Display for DirectBackend {
                 NodeType::Wire => "Wire".to_string(),
                 NodeType::Constant => format!("Constant({})", node.output_power),
                 NodeType::NoteBlock { .. } => "NoteBlock".to_string(),
+                NodeType::CopperBulb => "CopperBulb".to_string(),
             };
             let pos = if !self.blocks[id].is_empty() {
                 let mut string = String::new();

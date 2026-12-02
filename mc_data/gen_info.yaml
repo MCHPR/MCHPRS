@@ -164,6 +164,7 @@ blocks:
   "minecraft:sand": "solid,cube,simple_item"
   "minecraft:stone_bricks": "solid,cube,simple_item,stone"
   "minecraft:end_portal_frame": "cube,item,stone"
+  "minecraft:copper_bulb": "transparent,cube,item"
 
 # Map block property sets to a Rust enum type
 prop_types:
