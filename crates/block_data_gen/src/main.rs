@@ -414,23 +414,42 @@ fn generate_from_name(blocks: &[ProcessedBlock]) -> TokenStream {
     }
 }
 
-fn generate_set_props(blocks: &[ProcessedBlock]) -> TokenStream {
+fn generate_set_property(blocks: &[ProcessedBlock]) -> TokenStream {
     let match_arms = blocks.iter().map(|block| {
         let pat = block.match_props();
-        let statements = block.props.iter().map(|prop| {
+        if block.props.is_empty() {
+            return quote! { #pat => false, };
+        }
+        let prop_arms = block.props.iter().map(|prop| {
             let name = &prop.name;
-            let ty_ident = ident(&prop.ty);
             let name_ident = ident(&prop.name);
-            quote! {
-                <#ty_ident as BlockProperty>::decode(#name_ident, &props, #name);
+            if prop.ty == "u8" {
+                let min = Literal::u8_unsuffixed(prop.u8_offset);
+                let max = Literal::u8_unsuffixed(prop.u8_offset + prop.num_values as u8 - 1);
+                quote! {
+                    #name => match value.parse::<u8>() {
+                        Ok(parsed @ #min..=#max) => {
+                            *#name_ident = parsed;
+                            true
+                        }
+                        _ => false,
+                    },
+                }
+            } else {
+                quote! {
+                    #name => value.parse().map(|parsed| *#name_ident = parsed).is_ok(),
+                }
             }
         });
         quote! {
-            #pat => { #( #statements )* }
+            #pat => match name {
+                #( #prop_arms )*
+                _ => false,
+            },
         }
     });
     quote! {
-        pub fn set_properties(&mut self, props: HashMap<&str, &str>) {
+        pub fn set_property(&mut self, name: &str, value: &str) -> bool {
             match self {
                 #( #match_arms )*
             }
@@ -438,28 +457,25 @@ fn generate_set_props(blocks: &[ProcessedBlock]) -> TokenStream {
     }
 }
 
-fn generate_gen_props(blocks: &[ProcessedBlock]) -> TokenStream {
+fn generate_properties(blocks: &[ProcessedBlock]) -> TokenStream {
     let match_arms = blocks.iter().map(|block| {
         let pat = block.match_props();
-        let statements = block.props.iter().map(|prop| {
+        let mut props_by_name: Vec<&Prop> = block.props.iter().collect();
+        props_by_name.sort_by_key(|prop| prop.name.as_str());
+        let entries = props_by_name.into_iter().map(|prop| {
             let name = &prop.name;
-            let ty_ident = ident(&prop.ty);
             let name_ident = ident(&prop.name);
-            quote! {
-                <#ty_ident as BlockProperty>::encode(*#name_ident, &mut props, #name);
-            }
+            quote! { (#name, #name_ident.to_string()) }
         });
         quote! {
-            #pat => { #( #statements )* }
+            #pat => vec![ #( #entries ),* ]
         }
     });
     quote! {
-        pub fn properties(&self) -> BTreeMap<&'static str, String> {
-            let mut props = BTreeMap::new();
+        pub fn properties(self) -> Vec<(&'static str, String)> {
             match self {
-                #( #match_arms )*
+                #( #match_arms ),*
             }
-            props
         }
     }
 }
@@ -636,7 +652,7 @@ fn generate_prop_from_str_impls(prop_types: &[(String, Vec<String>)]) -> TokenSt
                 quote! { #value => #prop_ident::#value_ident, }
             });
             quote! {
-                impl FromStr for #prop_ident {
+                impl std::str::FromStr for #prop_ident {
                     type Err = ();
 
                     fn from_str(s: &str) -> Result<Self, Self::Err> {
@@ -874,8 +890,8 @@ fn generate_module(
         |block| block.attrs.transparent,
         Some(|block| block.attrs.maybe_transparent),
     );
-    let set_props = generate_set_props(blocks);
-    let gen_props = generate_gen_props(blocks);
+    let set_property = generate_set_property(blocks);
+    let properties = generate_properties(blocks);
     let rotate = generate_rotate(blocks);
     let flip = generate_flip(blocks);
     let get_id = generate_get_id(blocks);
@@ -930,8 +946,8 @@ fn generate_module(
             #is_solid
             #is_cube
             #is_transparent
-            #set_props
-            #gen_props
+            #set_property
+            #properties
             #rotate
             #flip
             #get_id

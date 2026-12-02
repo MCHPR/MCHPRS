@@ -1415,10 +1415,8 @@ version = "0.6.0-dev"
 dependencies = [
  "anyhow",
  "hematite-nbt",
- "itertools",
  "mchprs_blocks",
  "mchprs_world",
- "regex",
  "rustc-hash",
  "serde",
 ]
