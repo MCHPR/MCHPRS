@@ -144,7 +144,7 @@ pub(super) fn update_node(
         NodeType::CopperBulb => {
             let should_be_powered = get_bool_input(node);
             if node.powered != should_be_powered {
-                node.powered = should_be_powered;
+                set_leaf_node(node, should_be_powered);
                 if should_be_powered {
                     let old_power = node.output_power;
                     // Toggle the output

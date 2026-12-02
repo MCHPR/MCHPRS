@@ -228,6 +228,9 @@ impl JITBackend for DirectBackend {
                 if let Some(powered) = block_powered_mut(block) {
                     *powered = node.powered
                 }
+                if let Block::CopperBulb { lit, .. } = block {
+                    *lit = node.output_power != 0
+                }
                 if let Block::IronTrapdoor { open, .. } = block {
                     *open = node.powered;
                 }
