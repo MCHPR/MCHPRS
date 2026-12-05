@@ -275,6 +275,18 @@ pub fn update(block: Block, world: &mut impl World, pos: BlockPos) {
                 world.set_block(pos, new_block);
             }
         }
+        Block::CopperBulb { lit, powered } => {
+            let should_be_powered = redstone_lamp_should_be_lit(world, pos);
+            if powered != should_be_powered {
+                let should_be_lit = if should_be_powered { !lit } else { lit };
+                let new_block = Block::CopperBulb {
+                    lit: should_be_lit,
+                    powered: should_be_powered,
+                };
+                world.set_block(pos, new_block);
+                update_surrounding_blocks(world, pos);
+            }
+        }
         _ => {}
     }
 }

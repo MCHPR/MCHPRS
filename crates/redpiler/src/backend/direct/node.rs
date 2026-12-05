@@ -162,6 +162,7 @@ pub enum NodeType {
     NoteBlock {
         noteblock_id: u16,
     },
+    CopperBulb,
 }
 
 #[repr(align(16))]

@@ -258,6 +258,10 @@ pub fn get_state_for_placement(
             eye: false,
             facing: context.player.get_direction().opposite(),
         },
+        Item::CopperBulb => Block::CopperBulb {
+            lit: false,
+            powered: false,
+        },
         _ => Block::Air,
     };
     let block = simple_block.unwrap_or(block);
