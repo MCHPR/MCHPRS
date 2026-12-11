@@ -226,6 +226,11 @@ impl<'p, W: World> PassPipeline<'p, W> {
             graph.dump();
         }
 
+        if options.export_before_backend {
+            debug!("Exporting circuit before backend compile: ");
+            graph.export();
+        }
+
         graph
     }
 }
