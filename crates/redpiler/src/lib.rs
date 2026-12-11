@@ -50,6 +50,8 @@ pub struct CompilerOptions {
     pub wire_cross_out: bool,
     /// Print out the RIL circuit after every redpiler pass
     pub print_after_all: bool,
+    /// Exports the RIL circuit before starting backend compile to file
+    pub export_before_backend: bool,
     /// Print out the RIL circuit before starting backend compile
     pub print_before_backend: bool,
     /// The backend variant to be used after compilation
@@ -81,6 +83,7 @@ impl CompilerOptions {
                 "--illegal-states-out" => self.illegal_states_out = true,
                 "--wire-cross-out" => self.wire_cross_out = true,
                 "--print-after-all" => self.print_after_all = true,
+                "--export-before-backend" => self.export_before_backend = true,
                 "--print-before-backend" => self.print_before_backend = true,
                 // FIXME: use actual error handling
                 _ => warn!("Unrecognized option: {}", option),
