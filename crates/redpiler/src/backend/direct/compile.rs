@@ -1,5 +1,5 @@
 use crate::backend::direct::node::ForwardLinks;
-use crate::compile_graph::{CompileGraph, Direction, LinkType, NodeIdx};
+use crate::compile_graph::{CompileGraph, Direction, LinkType, NodeIdx, NodeType as CNodeType};
 use crate::{CompilerOptions, TaskMonitor};
 use itertools::Itertools;
 use mchprs_blocks::blocks::Block;
@@ -17,6 +17,25 @@ struct FinalGraphStats {
     side_link_count: usize,
     default_link_count: usize,
     nodes_bytes: usize,
+}
+
+// Keep links to the same kind of node together, in a fixed order independent
+// of the graph's node numbering. Iterating a HashMap of groups can change
+// the insertion order of ticks with equal delay and priority on every compile.
+fn forward_link_group(ty: &CNodeType) -> u8 {
+    match ty {
+        CNodeType::Repeater { .. } => 0,
+        CNodeType::Torch => 1,
+        CNodeType::Comparator { .. } => 2,
+        CNodeType::Lamp => 3,
+        CNodeType::Button => 4,
+        CNodeType::Lever => 5,
+        CNodeType::PressurePlate => 6,
+        CNodeType::Trapdoor => 7,
+        CNodeType::Wire => 8,
+        CNodeType::Constant => 9,
+        CNodeType::NoteBlock { .. } => 10,
+    }
 }
 
 fn compile_node(
@@ -70,14 +89,13 @@ fn compile_node(
     default_inputs.ss_counts[0] += (MAX_INPUTS - default_input_count) as u8;
     side_inputs.ss_counts[0] += (MAX_INPUTS - side_input_count) as u8;
 
-    use crate::compile_graph::NodeType as CNodeType;
     let fwd_link_range = if node.ty != CNodeType::Constant {
         let new_links = graph
             .edges(node_idx, Direction::Outgoing)
-            .sorted_by_key(|edge| nodes_map[&edge.target()])
-            .into_group_map_by(|edge| std::mem::discriminant(&graph[edge.target()].ty))
-            .into_values()
-            .flatten()
+            .sorted_by_key(|edge| {
+                let target = edge.target();
+                (forward_link_group(&graph[target].ty), nodes_map[&target])
+            })
             .map(|edge| unsafe {
                 let idx = edge.target();
                 let idx = nodes_map[&idx];
@@ -210,5 +228,50 @@ pub fn compile(
     // Dot file output
     if options.export_dot_graph {
         std::fs::write("backend_graph.dot", format!("{}", backend)).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::backend::JITBackend;
+    use crate::ril::{ast::Global, RILModule};
+
+    #[test]
+    fn mixed_fanout_tick_order() {
+        let mut module = RILModule::parse_from_string(
+            r"
+            circuit @fanout {
+                %lever = lever false
+                %torch = torch true, [%lever:0]
+                %sub = comparator subtract, none, false, 15, [%torch:0], [%lever:4]
+            }
+            ",
+        )
+        .unwrap();
+        let Global::Circuit(mut circuit) = module.globals.shift_remove("fanout").unwrap() else {
+            unreachable!()
+        };
+
+        // Recompile with both node numberings to exercise the mixed groups.
+        for sub_idx in [2, 1].into_iter().cycle().take(32) {
+            let mut backend = DirectBackend::default();
+            compile(
+                &mut backend,
+                module.get_graph(&circuit),
+                vec![],
+                &CompilerOptions::default(),
+                Default::default(),
+            );
+            let lever = backend.nodes.get(0);
+            let sub = backend.nodes.get(sub_idx);
+            assert_eq!(backend.nodes[sub].output_power, 15);
+            backend.set_node(lever, true, 15);
+            backend.tick();
+            // Both ticks have normal priority. Process the torch first so the
+            // subtractor sees the new rear input instead of producing 15 - 11.
+            assert_eq!(backend.nodes[sub].output_power, 0);
+            circuit.components.swap(1, 2);
+        }
     }
 }
