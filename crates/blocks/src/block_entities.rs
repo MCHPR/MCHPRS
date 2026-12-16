@@ -283,7 +283,12 @@ impl BlockEntity {
                     // This is the pre-1.20 encoding
                     let lines = ["Text1", "Text2", "Text3", "Text4"].map(|line| nbt.get(line));
                     SignBlockEntity {
-                        front_text: sign_text_from_json(lines, None, None).encode(),
+                        front_text: sign_text_from_json(
+                            lines,
+                            nbt.get("Color"),
+                            nbt.get("GlowingText"),
+                        )
+                        .encode(),
                         back_text: SignBlockEntityText::default().encode(),
                     }
                 } else {
