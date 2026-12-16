@@ -1,4 +1,4 @@
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Default)]
 #[serde(rename_all = "snake_case")]
@@ -124,7 +124,9 @@ impl TextComponentBuilder {
 }
 
 #[derive(Serialize, Deserialize, Default, Debug, Clone)]
+#[serde(remote = "Self")]
 pub struct TextComponent {
+    #[serde(default)]
     pub text: String,
     #[serde(skip_serializing_if = "is_false")]
     #[serde(default)]
@@ -146,6 +148,35 @@ pub struct TextComponent {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     #[serde(default)]
     pub extra: Vec<TextComponent>,
+}
+
+impl Serialize for TextComponent {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        TextComponent::serialize(self, serializer)
+    }
+}
+
+impl<'de> Deserialize<'de> for TextComponent {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Form {
+            Text(String),
+            List(Vec<TextComponent>),
+            Object(#[serde(with = "TextComponent")] TextComponent),
+        }
+
+        Ok(match Form::deserialize(deserializer)? {
+            Form::Text(text) => text.into(),
+            Form::List(components) => {
+                let mut components = components.into_iter();
+                let mut first = components.next().unwrap_or_default();
+                first.extra.extend(components);
+                first
+            }
+            Form::Object(component) => component,
+        })
+    }
 }
 
 impl TextComponent {
