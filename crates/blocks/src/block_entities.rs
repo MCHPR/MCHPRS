@@ -58,11 +58,21 @@ impl InventoryEntry {
     }
 }
 
-#[derive(Default, Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SignBlockEntityText {
     pub messages: Vec<TextComponent>,
     pub color: ColorCode,
     pub has_glowing_text: bool,
+}
+
+impl Default for SignBlockEntityText {
+    fn default() -> Self {
+        SignBlockEntityText {
+            messages: vec![TextComponent::default(); 4],
+            color: ColorCode::default(),
+            has_glowing_text: false,
+        }
+    }
 }
 
 impl SignBlockEntityText {
