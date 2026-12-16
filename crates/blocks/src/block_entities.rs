@@ -1,7 +1,7 @@
 use crate::blocks::Block;
 use crate::items::{Item, ItemStack};
 use mchprs_proc_macros::protocol_id;
-use mchprs_text::{ColorCode, TextComponent};
+use mchprs_text::TextComponent;
 use mchprs_utils::{map, nbt_unwrap_val};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -61,7 +61,7 @@ impl InventoryEntry {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SignBlockEntityText {
     pub messages: Vec<TextComponent>,
-    pub color: ColorCode,
+    pub color: String,
     pub has_glowing_text: bool,
 }
 
@@ -69,7 +69,7 @@ impl Default for SignBlockEntityText {
     fn default() -> Self {
         SignBlockEntityText {
             messages: vec![TextComponent::default(); 4],
-            color: ColorCode::default(),
+            color: "black".to_owned(),
             has_glowing_text: false,
         }
     }
@@ -256,7 +256,11 @@ impl BlockEntity {
         Some(Self::make_container(ty, inventory))
     }
 
-    pub fn from_nbt(id: &str, nbt: &HashMap<String, nbt::Value>) -> Option<BlockEntity> {
+    pub fn from_nbt(
+        id: &str,
+        nbt: &HashMap<String, nbt::Value>,
+        data_version: i32,
+    ) -> Option<BlockEntity> {
         use nbt::Value;
         match id.trim_start_matches("minecraft:") {
             "comparator" => Some(BlockEntity::Comparator {
@@ -277,42 +281,15 @@ impl BlockEntity {
             "sign" => {
                 let sign = if nbt.contains_key("Text1") {
                     // This is the pre-1.20 encoding
-                    let rows = [
-                        &nbt.get("Text1"),
-                        &nbt.get("Text2"),
-                        &nbt.get("Text3"),
-                        &nbt.get("Text4"),
-                    ]
-                    .map(|row| {
-                        match row {
-                            Some(Value::String(row)) => Some(row),
-                            _ => None,
-                        }
-                        .and_then(|row| serde_json::from_str(row).ok())
-                        .unwrap_or_default()
-                    });
-                    let front_text = SignBlockEntityText {
-                        messages: rows.to_vec(),
-                        ..Default::default()
-                    };
-
+                    let lines = ["Text1", "Text2", "Text3", "Text4"].map(|line| nbt.get(line));
                     SignBlockEntity {
-                        front_text: front_text.encode(),
+                        front_text: sign_text_from_json(lines, None, None).encode(),
                         back_text: SignBlockEntityText::default().encode(),
                     }
                 } else {
-                    let get_side = |side| {
-                        let side = &nbt[side];
-                        if !matches!(side, nbt::Value::Compound(_)) {
-                            return None;
-                        }
-                        let mut data = Vec::new();
-                        side.to_writer(&mut data).unwrap();
-                        Some(data)
-                    };
                     SignBlockEntity {
-                        front_text: get_side("front_text")?,
-                        back_text: get_side("back_text")?,
+                        front_text: load_sign_side(nbt.get("front_text"), data_version),
+                        back_text: load_sign_side(nbt.get("back_text"), data_version),
                     }
                 };
                 Some(BlockEntity::Sign(Box::new(sign)))
@@ -381,5 +358,51 @@ fn nbt_get_int(compound: &HashMap<String, nbt::Value>, name: &str) -> Option<i32
         nbt::Value::Byte(val) => Some(*val as i32),
         nbt::Value::Int(val) => Some(*val),
         _ => None,
+    }
+}
+
+const NBT_TEXT_DATA_VERSION: i32 = 4290;
+
+fn load_sign_side(side: Option<&nbt::Value>, data_version: i32) -> Vec<u8> {
+    let Some(nbt::Value::Compound(side)) = side else {
+        return SignBlockEntityText::default().encode();
+    };
+    if data_version < NBT_TEXT_DATA_VERSION {
+        let lines = match side.get("messages") {
+            Some(nbt::Value::List(lines)) => [0, 1, 2, 3].map(|idx| lines.get(idx)),
+            _ => [None; 4],
+        };
+        return sign_text_from_json(lines, side.get("color"), side.get("has_glowing_text"))
+            .encode();
+    }
+    let mut data = Vec::new();
+    nbt::Value::Compound(side.clone())
+        .to_writer(&mut data)
+        .unwrap();
+    data
+}
+
+fn sign_text_from_json(
+    lines: [Option<&nbt::Value>; 4],
+    color: Option<&nbt::Value>,
+    glowing: Option<&nbt::Value>,
+) -> SignBlockEntityText {
+    let messages = lines
+        .into_iter()
+        .map(|line| match line {
+            Some(nbt::Value::String(json)) => {
+                serde_json::from_str(json).unwrap_or_else(|_| json.as_str().into())
+            }
+            _ => TextComponent::default(),
+        })
+        .collect();
+    let default = SignBlockEntityText::default();
+    SignBlockEntityText {
+        messages,
+        color: match color {
+            Some(nbt::Value::String(color)) => color.clone(),
+            _ => default.color,
+        },
+        has_glowing_text: matches!(glowing, Some(nbt::Value::Byte(glowing)) if *glowing != 0),
     }
 }
