@@ -432,19 +432,13 @@ impl ServerBoundPacketHandler for Plot {
 
     fn handle_update_sign(&mut self, packet: SUpdateSign, _player: usize) {
         let pos = BlockPos::new(packet.x, packet.y, packet.z);
-        let mut rows = packet.lines.into_iter().map(Into::into);
-        let rows = [
-            rows.next().unwrap(),
-            rows.next().unwrap(),
-            rows.next().unwrap(),
-            rows.next().unwrap(),
-        ];
+        let rows = packet.lines.map(Into::into);
         let mut block_entity = match self.world.get_block_entity(pos) {
             Some(BlockEntity::Sign(sign)) => sign.as_ref().clone(),
             _ => Default::default(),
         };
         let text = SignBlockEntityText {
-            messages: rows,
+            messages: rows.to_vec(),
             ..Default::default()
         }
         .encode();

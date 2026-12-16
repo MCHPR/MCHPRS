@@ -60,35 +60,17 @@ impl InventoryEntry {
 
 #[derive(Default, Debug, Clone, Serialize, Deserialize)]
 pub struct SignBlockEntityText {
-    pub messages: [TextComponent; 4],
+    pub messages: Vec<TextComponent>,
     pub color: ColorCode,
     pub has_glowing_text: bool,
 }
 
 impl SignBlockEntityText {
     pub fn encode(&self) -> Vec<u8> {
-        let messages: Vec<nbt::Value> = self
-            .messages
-            .iter()
-            .map(|text| {
-                // This is rather inefficient; The NBT library has no way of embedding a serde structure into a Value,
-                // so instead we have to completely encode the structure and then deserialize it back into a Value.
-                let mut data = Vec::new();
-                nbt::to_writer(&mut data, text, None).unwrap();
-                let mut cur = Cursor::new(&data[3..]);
-                nbt::Value::from_reader(data[0], &mut cur)
-            })
-            .collect::<Result<Vec<_>, _>>()
-            .unwrap();
-        let color = serde_variant::to_variant_name(&self.color).unwrap();
-        let nbt = nbt::Value::Compound(map! {
-            "messages" => nbt::Value::List(messages),
-            "color" => nbt::Value::String(color.to_owned()),
-            "has_glowing_text" => nbt::Value::Byte(self.has_glowing_text as i8)
-        });
-
         let mut data = Vec::new();
-        nbt.to_writer(&mut data).unwrap();
+        nbt::to_writer(&mut data, self, None).unwrap();
+        // Remove type id and name header
+        data.drain(0..3);
         data
     }
 
@@ -300,7 +282,7 @@ impl BlockEntity {
                         .unwrap_or_default()
                     });
                     let front_text = SignBlockEntityText {
-                        messages: rows,
+                        messages: rows.to_vec(),
                         ..Default::default()
                     };
 
