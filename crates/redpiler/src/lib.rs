@@ -287,6 +287,7 @@ mod tests {
             wire_cross_out: false,
             print_after_all: false,
             print_before_backend: false,
+            export_before_backend: false,
             backend_variant: BackendVariant::default(),
             passes: None,
         };
