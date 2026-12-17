@@ -207,7 +207,8 @@ impl BlockEntity {
         BlockEntity::Container {
             comparator_override: (if fullness_sum > 0.0 { 1.0 } else { 0.0 }
                 + (fullness_sum / num_slots as f32) * 14.0)
-                .floor() as u8,
+                .floor()
+                .min(15.0) as u8,
             inventory,
             ty,
         }
