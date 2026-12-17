@@ -174,6 +174,7 @@ fn main() -> ExitCode {
                 wire_cross_out,
                 print_after_all,
                 print_before_backend: false,
+                export_before_backend: false,
                 backend_variant: Default::default(),
                 passes,
             };

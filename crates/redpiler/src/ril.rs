@@ -12,6 +12,9 @@ use std::iter::Peekable;
 use std::str::CharIndices;
 use std::{fmt, vec};
 
+use std::fs::File;
+use std::io::Write;
+
 fn dump_node_name(f: &mut impl fmt::Write, ctx: &FmtContext<'_>, node_idx: NodeIdx) -> fmt::Result {
     write!(f, "%")?;
     if let Some(name) = &ctx.graph[node_idx].name {
@@ -225,11 +228,23 @@ impl<'a> fmt::Display for GraphDumper<'a> {
 
 pub trait DumpGraph {
     fn dump(&self);
+
+    fn export(&self);
 }
 
 impl DumpGraph for CompileGraph {
     fn dump(&self) {
         eprintln!("{}", GraphDumper { graph: self });
+    }
+
+    fn export(&self) {
+        let file = File::options().create(true).append(true).open("graph.ril");
+
+        if file.is_err() {
+            return;
+        }
+
+        writeln!(file.unwrap(), "{}", GraphDumper { graph: self });
     }
 }
 
