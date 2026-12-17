@@ -130,7 +130,16 @@ impl ChunkData {
                     None => Default::default(),
                 })
                 .collect(),
-            block_entities: self.block_entities,
+            block_entities: self
+                .block_entities
+                .into_iter()
+                .map(|(pos, block_entity)| match block_entity {
+                    BlockEntity::Container { inventory, ty, .. } => {
+                        (pos, BlockEntity::make_container(ty, inventory))
+                    }
+                    block_entity => (pos, block_entity),
+                })
+                .collect(),
         }
     }
 }
