@@ -1094,859 +1094,987 @@ impl Block {
             _ => false,
         }
     }
-    pub fn set_properties(&mut self, props: HashMap<&str, &str>) {
+    pub fn set_property(&mut self, name: &str, value: &str) -> bool {
         match self {
-            Block::Air => {}
-            Block::Stone => {}
-            Block::Glass => {}
-            Block::Glowstone => {}
+            Block::Air => false,
+            Block::Stone => false,
+            Block::Glass => false,
+            Block::Glowstone => false,
             Block::RedstoneWire(RedstoneWire {
                 east,
                 north,
                 power,
                 south,
                 west,
-            }) => {
-                <RedstoneWireSide as BlockProperty>::decode(east, &props, "east");
-                <RedstoneWireSide as BlockProperty>::decode(north, &props, "north");
-                <u8 as BlockProperty>::decode(power, &props, "power");
-                <RedstoneWireSide as BlockProperty>::decode(south, &props, "south");
-                <RedstoneWireSide as BlockProperty>::decode(west, &props, "west");
-            }
+            }) => match name {
+                "east" => value.parse().map(|parsed| *east = parsed).is_ok(),
+                "north" => value.parse().map(|parsed| *north = parsed).is_ok(),
+                "power" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *power = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "south" => value.parse().map(|parsed| *south = parsed).is_ok(),
+                "west" => value.parse().map(|parsed| *west = parsed).is_ok(),
+                _ => false,
+            },
             Block::OakWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::SpruceWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::BirchWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::AcaciaWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::JungleWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::DarkOakWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::CrimsonWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::WarpedWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::BambooWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::CherryWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::MangroveWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::OakSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::SpruceSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::BirchSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::AcaciaSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::JungleSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::DarkOakSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::CrimsonSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::WarpedSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::BambooSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::CherrySign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::MangroveSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(rotation, &props, "rotation");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "rotation" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *rotation = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::Lever {
                 face,
                 facing,
                 powered,
-            } => {
-                <LeverFace as BlockProperty>::decode(face, &props, "face");
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
+            } => match name {
+                "face" => value.parse().map(|parsed| *face = parsed).is_ok(),
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
             Block::StoneButton {
                 face,
                 facing,
                 powered,
-            } => {
-                <LeverFace as BlockProperty>::decode(face, &props, "face");
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::RedstoneTorch { lit } => {
-                <bool as BlockProperty>::decode(lit, &props, "lit");
-            }
-            Block::RedstoneWallTorch { facing, lit } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(lit, &props, "lit");
-            }
+            } => match name {
+                "face" => value.parse().map(|parsed| *face = parsed).is_ok(),
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::RedstoneTorch { lit } => match name {
+                "lit" => value.parse().map(|parsed| *lit = parsed).is_ok(),
+                _ => false,
+            },
+            Block::RedstoneWallTorch { facing, lit } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "lit" => value.parse().map(|parsed| *lit = parsed).is_ok(),
+                _ => false,
+            },
             Block::Repeater(Repeater {
                 delay,
                 facing,
                 locked,
                 powered,
-            }) => {
-                <u8 as BlockProperty>::decode(delay, &props, "delay");
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(locked, &props, "locked");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::RedstoneLamp { lit } => {
-                <bool as BlockProperty>::decode(lit, &props, "lit");
-            }
+            }) => match name {
+                "delay" => match value.parse::<u8>() {
+                    Ok(parsed @ 1..=4) => {
+                        *delay = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "locked" => value.parse().map(|parsed| *locked = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::RedstoneLamp { lit } => match name {
+                "lit" => value.parse().map(|parsed| *lit = parsed).is_ok(),
+                _ => false,
+            },
             Block::TripwireHook {
                 attached,
                 facing,
                 powered,
-            } => {
-                <bool as BlockProperty>::decode(attached, &props, "attached");
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
+            } => match name {
+                "attached" => value.parse().map(|parsed| *attached = parsed).is_ok(),
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
             Block::Comparator(Comparator {
                 facing,
                 mode,
                 powered,
-            }) => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <ComparatorMode as BlockProperty>::decode(mode, &props, "mode");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::RedstoneBlock => {}
-            Block::Observer { facing, powered } => {
-                <BlockFacing as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
+            }) => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "mode" => value.parse().map(|parsed| *mode = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::RedstoneBlock => false,
+            Block::Observer { facing, powered } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
             Block::SeaPickle {
                 pickles,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::decode(pickles, &props, "pickles");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
-            Block::Target { power } => {
-                <u8 as BlockProperty>::decode(power, &props, "power");
-            }
-            Block::OakPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::SprucePressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::BirchPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::JunglePressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::AcaciaPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::DarkOakPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::MangrovePressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::CherryPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::BambooPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::CrimsonPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::WarpedPressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::PolishedBlackstonePressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::StonePressurePlate { powered } => {
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::Cake { bites } => {
-                <u8 as BlockProperty>::decode(bites, &props, "bites");
-            }
-            Block::Barrel { facing, open } => {
-                <BlockFacing as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(open, &props, "open");
-            }
-            Block::Hopper { enabled, facing } => {
-                <bool as BlockProperty>::decode(enabled, &props, "enabled");
-                <HopperFacing as BlockProperty>::decode(facing, &props, "facing");
-            }
-            Block::Sandstone => {}
-            Block::CoalBlock => {}
-            Block::Furnace { facing, lit } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <bool as BlockProperty>::decode(lit, &props, "lit");
-            }
-            Block::QuartzBlock => {}
-            Block::SmoothQuartz => {}
-            Block::SmoothStoneSlab { ty, waterlogged } => {
-                <SlabType as BlockProperty>::decode(ty, &props, "type");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
-            Block::QuartzSlab { ty, waterlogged } => {
-                <SlabType as BlockProperty>::decode(ty, &props, "type");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
-            Block::Cauldron => {}
-            Block::WaterCauldron { level } => {
-                <u8 as BlockProperty>::decode(level, &props, "level");
-            }
-            Block::Composter { level } => {
-                <u8 as BlockProperty>::decode(level, &props, "level");
-            }
-            Block::WhiteConcrete => {}
-            Block::OrangeConcrete => {}
-            Block::MagentaConcrete => {}
-            Block::LightBlueConcrete => {}
-            Block::YellowConcrete => {}
-            Block::LimeConcrete => {}
-            Block::PinkConcrete => {}
-            Block::GrayConcrete => {}
-            Block::LightGrayConcrete => {}
-            Block::CyanConcrete => {}
-            Block::PurpleConcrete => {}
-            Block::BlueConcrete => {}
-            Block::BrownConcrete => {}
-            Block::GreenConcrete => {}
-            Block::RedConcrete => {}
-            Block::BlackConcrete => {}
-            Block::WhiteStainedGlass => {}
-            Block::OrangeStainedGlass => {}
-            Block::MagentaStainedGlass => {}
-            Block::LightBlueStainedGlass => {}
-            Block::YellowStainedGlass => {}
-            Block::LimeStainedGlass => {}
-            Block::PinkStainedGlass => {}
-            Block::GrayStainedGlass => {}
-            Block::LightGrayStainedGlass => {}
-            Block::CyanStainedGlass => {}
-            Block::PurpleStainedGlass => {}
-            Block::BlueStainedGlass => {}
-            Block::BrownStainedGlass => {}
-            Block::GreenStainedGlass => {}
-            Block::RedStainedGlass => {}
-            Block::BlackStainedGlass => {}
-            Block::Terracotta => {}
-            Block::WhiteTerracotta => {}
-            Block::OrangeTerracotta => {}
-            Block::MagentaTerracotta => {}
-            Block::LightBlueTerracotta => {}
-            Block::YellowTerracotta => {}
-            Block::LimeTerracotta => {}
-            Block::PinkTerracotta => {}
-            Block::GrayTerracotta => {}
-            Block::LightGrayTerracotta => {}
-            Block::CyanTerracotta => {}
-            Block::PurpleTerracotta => {}
-            Block::BlueTerracotta => {}
-            Block::BrownTerracotta => {}
-            Block::GreenTerracotta => {}
-            Block::RedTerracotta => {}
-            Block::BlackTerracotta => {}
-            Block::WhiteWool => {}
-            Block::OrangeWool => {}
-            Block::MagentaWool => {}
-            Block::LightBlueWool => {}
-            Block::YellowWool => {}
-            Block::LimeWool => {}
-            Block::PinkWool => {}
-            Block::GrayWool => {}
-            Block::LightGrayWool => {}
-            Block::CyanWool => {}
-            Block::PurpleWool => {}
-            Block::BlueWool => {}
-            Block::BrownWool => {}
-            Block::GreenWool => {}
-            Block::RedWool => {}
-            Block::BlackWool => {}
+            } => match name {
+                "pickles" => match value.parse::<u8>() {
+                    Ok(parsed @ 1..=4) => {
+                        *pickles = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Target { power } => match name {
+                "power" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=15) => {
+                        *power = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                _ => false,
+            },
+            Block::OakPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::SprucePressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::BirchPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::JunglePressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::AcaciaPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::DarkOakPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::MangrovePressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::CherryPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::BambooPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::CrimsonPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::WarpedPressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::PolishedBlackstonePressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::StonePressurePlate { powered } => match name {
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Cake { bites } => match name {
+                "bites" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=6) => {
+                        *bites = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                _ => false,
+            },
+            Block::Barrel { facing, open } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "open" => value.parse().map(|parsed| *open = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Hopper { enabled, facing } => match name {
+                "enabled" => value.parse().map(|parsed| *enabled = parsed).is_ok(),
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Sandstone => false,
+            Block::CoalBlock => false,
+            Block::Furnace { facing, lit } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "lit" => value.parse().map(|parsed| *lit = parsed).is_ok(),
+                _ => false,
+            },
+            Block::QuartzBlock => false,
+            Block::SmoothQuartz => false,
+            Block::SmoothStoneSlab { ty, waterlogged } => match name {
+                "type" => value.parse().map(|parsed| *ty = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
+            Block::QuartzSlab { ty, waterlogged } => match name {
+                "type" => value.parse().map(|parsed| *ty = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Cauldron => false,
+            Block::WaterCauldron { level } => match name {
+                "level" => match value.parse::<u8>() {
+                    Ok(parsed @ 1..=3) => {
+                        *level = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                _ => false,
+            },
+            Block::Composter { level } => match name {
+                "level" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=8) => {
+                        *level = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                _ => false,
+            },
+            Block::WhiteConcrete => false,
+            Block::OrangeConcrete => false,
+            Block::MagentaConcrete => false,
+            Block::LightBlueConcrete => false,
+            Block::YellowConcrete => false,
+            Block::LimeConcrete => false,
+            Block::PinkConcrete => false,
+            Block::GrayConcrete => false,
+            Block::LightGrayConcrete => false,
+            Block::CyanConcrete => false,
+            Block::PurpleConcrete => false,
+            Block::BlueConcrete => false,
+            Block::BrownConcrete => false,
+            Block::GreenConcrete => false,
+            Block::RedConcrete => false,
+            Block::BlackConcrete => false,
+            Block::WhiteStainedGlass => false,
+            Block::OrangeStainedGlass => false,
+            Block::MagentaStainedGlass => false,
+            Block::LightBlueStainedGlass => false,
+            Block::YellowStainedGlass => false,
+            Block::LimeStainedGlass => false,
+            Block::PinkStainedGlass => false,
+            Block::GrayStainedGlass => false,
+            Block::LightGrayStainedGlass => false,
+            Block::CyanStainedGlass => false,
+            Block::PurpleStainedGlass => false,
+            Block::BlueStainedGlass => false,
+            Block::BrownStainedGlass => false,
+            Block::GreenStainedGlass => false,
+            Block::RedStainedGlass => false,
+            Block::BlackStainedGlass => false,
+            Block::Terracotta => false,
+            Block::WhiteTerracotta => false,
+            Block::OrangeTerracotta => false,
+            Block::MagentaTerracotta => false,
+            Block::LightBlueTerracotta => false,
+            Block::YellowTerracotta => false,
+            Block::LimeTerracotta => false,
+            Block::PinkTerracotta => false,
+            Block::GrayTerracotta => false,
+            Block::LightGrayTerracotta => false,
+            Block::CyanTerracotta => false,
+            Block::PurpleTerracotta => false,
+            Block::BlueTerracotta => false,
+            Block::BrownTerracotta => false,
+            Block::GreenTerracotta => false,
+            Block::RedTerracotta => false,
+            Block::BlackTerracotta => false,
+            Block::WhiteWool => false,
+            Block::OrangeWool => false,
+            Block::MagentaWool => false,
+            Block::LightBlueWool => false,
+            Block::YellowWool => false,
+            Block::LimeWool => false,
+            Block::PinkWool => false,
+            Block::GrayWool => false,
+            Block::LightGrayWool => false,
+            Block::CyanWool => false,
+            Block::PurpleWool => false,
+            Block::BlueWool => false,
+            Block::BrownWool => false,
+            Block::GreenWool => false,
+            Block::RedWool => false,
+            Block::BlackWool => false,
             Block::IronTrapdoor {
                 facing,
                 half,
                 open,
                 powered,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-                <TrapdoorHalf as BlockProperty>::decode(half, &props, "half");
-                <bool as BlockProperty>::decode(open, &props, "open");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-                <bool as BlockProperty>::decode(waterlogged, &props, "waterlogged");
-            }
+            } => match name {
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                "half" => value.parse().map(|parsed| *half = parsed).is_ok(),
+                "open" => value.parse().map(|parsed| *open = parsed).is_ok(),
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                "waterlogged" => value.parse().map(|parsed| *waterlogged = parsed).is_ok(),
+                _ => false,
+            },
             Block::NoteBlock {
                 instrument,
                 note,
                 powered,
-            } => {
-                <Instrument as BlockProperty>::decode(instrument, &props, "instrument");
-                <u8 as BlockProperty>::decode(note, &props, "note");
-                <bool as BlockProperty>::decode(powered, &props, "powered");
-            }
-            Block::Clay => {}
-            Block::GoldBlock => {}
-            Block::PackedIce => {}
-            Block::BoneBlock { axis } => {
-                <BlockAxis as BlockProperty>::decode(axis, &props, "axis");
-            }
-            Block::IronBlock => {}
-            Block::SoulSand => {}
-            Block::Pumpkin => {}
-            Block::EmeraldBlock => {}
-            Block::HayBlock { axis } => {
-                <BlockAxis as BlockProperty>::decode(axis, &props, "axis");
-            }
-            Block::Sand => {}
-            Block::StoneBricks => {}
-            Block::EndPortalFrame { eye, facing } => {
-                <bool as BlockProperty>::decode(eye, &props, "eye");
-                <BlockDirection as BlockProperty>::decode(facing, &props, "facing");
-            }
+            } => match name {
+                "instrument" => value.parse().map(|parsed| *instrument = parsed).is_ok(),
+                "note" => match value.parse::<u8>() {
+                    Ok(parsed @ 0..=24) => {
+                        *note = parsed;
+                        true
+                    }
+                    _ => false,
+                },
+                "powered" => value.parse().map(|parsed| *powered = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Clay => false,
+            Block::GoldBlock => false,
+            Block::PackedIce => false,
+            Block::BoneBlock { axis } => match name {
+                "axis" => value.parse().map(|parsed| *axis = parsed).is_ok(),
+                _ => false,
+            },
+            Block::IronBlock => false,
+            Block::SoulSand => false,
+            Block::Pumpkin => false,
+            Block::EmeraldBlock => false,
+            Block::HayBlock { axis } => match name {
+                "axis" => value.parse().map(|parsed| *axis = parsed).is_ok(),
+                _ => false,
+            },
+            Block::Sand => false,
+            Block::StoneBricks => false,
+            Block::EndPortalFrame { eye, facing } => match name {
+                "eye" => value.parse().map(|parsed| *eye = parsed).is_ok(),
+                "facing" => value.parse().map(|parsed| *facing = parsed).is_ok(),
+                _ => false,
+            },
         }
     }
-    pub fn properties(&self) -> BTreeMap<&'static str, String> {
-        let mut props = BTreeMap::new();
+    pub fn properties(self) -> Vec<(&'static str, String)> {
         match self {
-            Block::Air => {}
-            Block::Stone => {}
-            Block::Glass => {}
-            Block::Glowstone => {}
+            Block::Air => vec![],
+            Block::Stone => vec![],
+            Block::Glass => vec![],
+            Block::Glowstone => vec![],
             Block::RedstoneWire(RedstoneWire {
                 east,
                 north,
                 power,
                 south,
                 west,
-            }) => {
-                <RedstoneWireSide as BlockProperty>::encode(*east, &mut props, "east");
-                <RedstoneWireSide as BlockProperty>::encode(*north, &mut props, "north");
-                <u8 as BlockProperty>::encode(*power, &mut props, "power");
-                <RedstoneWireSide as BlockProperty>::encode(*south, &mut props, "south");
-                <RedstoneWireSide as BlockProperty>::encode(*west, &mut props, "west");
-            }
+            }) => vec![
+                ("east", east.to_string()),
+                ("north", north.to_string()),
+                ("power", power.to_string()),
+                ("south", south.to_string()),
+                ("west", west.to_string()),
+            ],
             Block::OakWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::SpruceWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::BirchWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::AcaciaWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::JungleWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::DarkOakWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::CrimsonWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::WarpedWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::BambooWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::CherryWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::MangroveWallSign {
                 facing,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::OakSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::SpruceSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::BirchSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::AcaciaSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::JungleSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::DarkOakSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::CrimsonSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::WarpedSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::BambooSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::CherrySign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::MangroveSign {
                 rotation,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*rotation, &mut props, "rotation");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("rotation", rotation.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::Lever {
                 face,
                 facing,
                 powered,
-            } => {
-                <LeverFace as BlockProperty>::encode(*face, &mut props, "face");
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
+            } => vec![
+                ("face", face.to_string()),
+                ("facing", facing.to_string()),
+                ("powered", powered.to_string()),
+            ],
             Block::StoneButton {
                 face,
                 facing,
                 powered,
-            } => {
-                <LeverFace as BlockProperty>::encode(*face, &mut props, "face");
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::RedstoneTorch { lit } => {
-                <bool as BlockProperty>::encode(*lit, &mut props, "lit");
-            }
+            } => vec![
+                ("face", face.to_string()),
+                ("facing", facing.to_string()),
+                ("powered", powered.to_string()),
+            ],
+            Block::RedstoneTorch { lit } => vec![("lit", lit.to_string())],
             Block::RedstoneWallTorch { facing, lit } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*lit, &mut props, "lit");
+                vec![("facing", facing.to_string()), ("lit", lit.to_string())]
             }
             Block::Repeater(Repeater {
                 delay,
                 facing,
                 locked,
                 powered,
-            }) => {
-                <u8 as BlockProperty>::encode(*delay, &mut props, "delay");
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*locked, &mut props, "locked");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::RedstoneLamp { lit } => {
-                <bool as BlockProperty>::encode(*lit, &mut props, "lit");
-            }
+            }) => vec![
+                ("delay", delay.to_string()),
+                ("facing", facing.to_string()),
+                ("locked", locked.to_string()),
+                ("powered", powered.to_string()),
+            ],
+            Block::RedstoneLamp { lit } => vec![("lit", lit.to_string())],
             Block::TripwireHook {
                 attached,
                 facing,
                 powered,
-            } => {
-                <bool as BlockProperty>::encode(*attached, &mut props, "attached");
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
+            } => vec![
+                ("attached", attached.to_string()),
+                ("facing", facing.to_string()),
+                ("powered", powered.to_string()),
+            ],
             Block::Comparator(Comparator {
                 facing,
                 mode,
                 powered,
-            }) => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <ComparatorMode as BlockProperty>::encode(*mode, &mut props, "mode");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::RedstoneBlock => {}
-            Block::Observer { facing, powered } => {
-                <BlockFacing as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
+            }) => vec![
+                ("facing", facing.to_string()),
+                ("mode", mode.to_string()),
+                ("powered", powered.to_string()),
+            ],
+            Block::RedstoneBlock => vec![],
+            Block::Observer { facing, powered } => vec![
+                ("facing", facing.to_string()),
+                ("powered", powered.to_string()),
+            ],
             Block::SeaPickle {
                 pickles,
                 waterlogged,
-            } => {
-                <u8 as BlockProperty>::encode(*pickles, &mut props, "pickles");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
-            Block::Target { power } => {
-                <u8 as BlockProperty>::encode(*power, &mut props, "power");
-            }
-            Block::OakPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::SprucePressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::BirchPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::JunglePressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::AcaciaPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::DarkOakPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::MangrovePressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::CherryPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::BambooPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::CrimsonPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::WarpedPressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
+            } => vec![
+                ("pickles", pickles.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
+            Block::Target { power } => vec![("power", power.to_string())],
+            Block::OakPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::SprucePressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::BirchPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::JunglePressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::AcaciaPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::DarkOakPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::MangrovePressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::CherryPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::BambooPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::CrimsonPressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::WarpedPressurePlate { powered } => vec![("powered", powered.to_string())],
             Block::PolishedBlackstonePressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
+                vec![("powered", powered.to_string())]
             }
-            Block::StonePressurePlate { powered } => {
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::Cake { bites } => {
-                <u8 as BlockProperty>::encode(*bites, &mut props, "bites");
-            }
+            Block::StonePressurePlate { powered } => vec![("powered", powered.to_string())],
+            Block::Cake { bites } => vec![("bites", bites.to_string())],
             Block::Barrel { facing, open } => {
-                <BlockFacing as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*open, &mut props, "open");
+                vec![("facing", facing.to_string()), ("open", open.to_string())]
             }
-            Block::Hopper { enabled, facing } => {
-                <bool as BlockProperty>::encode(*enabled, &mut props, "enabled");
-                <HopperFacing as BlockProperty>::encode(*facing, &mut props, "facing");
-            }
-            Block::Sandstone => {}
-            Block::CoalBlock => {}
+            Block::Hopper { enabled, facing } => vec![
+                ("enabled", enabled.to_string()),
+                ("facing", facing.to_string()),
+            ],
+            Block::Sandstone => vec![],
+            Block::CoalBlock => vec![],
             Block::Furnace { facing, lit } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <bool as BlockProperty>::encode(*lit, &mut props, "lit");
+                vec![("facing", facing.to_string()), ("lit", lit.to_string())]
             }
-            Block::QuartzBlock => {}
-            Block::SmoothQuartz => {}
-            Block::SmoothStoneSlab { ty, waterlogged } => {
-                <SlabType as BlockProperty>::encode(*ty, &mut props, "type");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
-            Block::QuartzSlab { ty, waterlogged } => {
-                <SlabType as BlockProperty>::encode(*ty, &mut props, "type");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
-            Block::Cauldron => {}
-            Block::WaterCauldron { level } => {
-                <u8 as BlockProperty>::encode(*level, &mut props, "level");
-            }
-            Block::Composter { level } => {
-                <u8 as BlockProperty>::encode(*level, &mut props, "level");
-            }
-            Block::WhiteConcrete => {}
-            Block::OrangeConcrete => {}
-            Block::MagentaConcrete => {}
-            Block::LightBlueConcrete => {}
-            Block::YellowConcrete => {}
-            Block::LimeConcrete => {}
-            Block::PinkConcrete => {}
-            Block::GrayConcrete => {}
-            Block::LightGrayConcrete => {}
-            Block::CyanConcrete => {}
-            Block::PurpleConcrete => {}
-            Block::BlueConcrete => {}
-            Block::BrownConcrete => {}
-            Block::GreenConcrete => {}
-            Block::RedConcrete => {}
-            Block::BlackConcrete => {}
-            Block::WhiteStainedGlass => {}
-            Block::OrangeStainedGlass => {}
-            Block::MagentaStainedGlass => {}
-            Block::LightBlueStainedGlass => {}
-            Block::YellowStainedGlass => {}
-            Block::LimeStainedGlass => {}
-            Block::PinkStainedGlass => {}
-            Block::GrayStainedGlass => {}
-            Block::LightGrayStainedGlass => {}
-            Block::CyanStainedGlass => {}
-            Block::PurpleStainedGlass => {}
-            Block::BlueStainedGlass => {}
-            Block::BrownStainedGlass => {}
-            Block::GreenStainedGlass => {}
-            Block::RedStainedGlass => {}
-            Block::BlackStainedGlass => {}
-            Block::Terracotta => {}
-            Block::WhiteTerracotta => {}
-            Block::OrangeTerracotta => {}
-            Block::MagentaTerracotta => {}
-            Block::LightBlueTerracotta => {}
-            Block::YellowTerracotta => {}
-            Block::LimeTerracotta => {}
-            Block::PinkTerracotta => {}
-            Block::GrayTerracotta => {}
-            Block::LightGrayTerracotta => {}
-            Block::CyanTerracotta => {}
-            Block::PurpleTerracotta => {}
-            Block::BlueTerracotta => {}
-            Block::BrownTerracotta => {}
-            Block::GreenTerracotta => {}
-            Block::RedTerracotta => {}
-            Block::BlackTerracotta => {}
-            Block::WhiteWool => {}
-            Block::OrangeWool => {}
-            Block::MagentaWool => {}
-            Block::LightBlueWool => {}
-            Block::YellowWool => {}
-            Block::LimeWool => {}
-            Block::PinkWool => {}
-            Block::GrayWool => {}
-            Block::LightGrayWool => {}
-            Block::CyanWool => {}
-            Block::PurpleWool => {}
-            Block::BlueWool => {}
-            Block::BrownWool => {}
-            Block::GreenWool => {}
-            Block::RedWool => {}
-            Block::BlackWool => {}
+            Block::QuartzBlock => vec![],
+            Block::SmoothQuartz => vec![],
+            Block::SmoothStoneSlab { ty, waterlogged } => vec![
+                ("type", ty.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
+            Block::QuartzSlab { ty, waterlogged } => vec![
+                ("type", ty.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
+            Block::Cauldron => vec![],
+            Block::WaterCauldron { level } => vec![("level", level.to_string())],
+            Block::Composter { level } => vec![("level", level.to_string())],
+            Block::WhiteConcrete => vec![],
+            Block::OrangeConcrete => vec![],
+            Block::MagentaConcrete => vec![],
+            Block::LightBlueConcrete => vec![],
+            Block::YellowConcrete => vec![],
+            Block::LimeConcrete => vec![],
+            Block::PinkConcrete => vec![],
+            Block::GrayConcrete => vec![],
+            Block::LightGrayConcrete => vec![],
+            Block::CyanConcrete => vec![],
+            Block::PurpleConcrete => vec![],
+            Block::BlueConcrete => vec![],
+            Block::BrownConcrete => vec![],
+            Block::GreenConcrete => vec![],
+            Block::RedConcrete => vec![],
+            Block::BlackConcrete => vec![],
+            Block::WhiteStainedGlass => vec![],
+            Block::OrangeStainedGlass => vec![],
+            Block::MagentaStainedGlass => vec![],
+            Block::LightBlueStainedGlass => vec![],
+            Block::YellowStainedGlass => vec![],
+            Block::LimeStainedGlass => vec![],
+            Block::PinkStainedGlass => vec![],
+            Block::GrayStainedGlass => vec![],
+            Block::LightGrayStainedGlass => vec![],
+            Block::CyanStainedGlass => vec![],
+            Block::PurpleStainedGlass => vec![],
+            Block::BlueStainedGlass => vec![],
+            Block::BrownStainedGlass => vec![],
+            Block::GreenStainedGlass => vec![],
+            Block::RedStainedGlass => vec![],
+            Block::BlackStainedGlass => vec![],
+            Block::Terracotta => vec![],
+            Block::WhiteTerracotta => vec![],
+            Block::OrangeTerracotta => vec![],
+            Block::MagentaTerracotta => vec![],
+            Block::LightBlueTerracotta => vec![],
+            Block::YellowTerracotta => vec![],
+            Block::LimeTerracotta => vec![],
+            Block::PinkTerracotta => vec![],
+            Block::GrayTerracotta => vec![],
+            Block::LightGrayTerracotta => vec![],
+            Block::CyanTerracotta => vec![],
+            Block::PurpleTerracotta => vec![],
+            Block::BlueTerracotta => vec![],
+            Block::BrownTerracotta => vec![],
+            Block::GreenTerracotta => vec![],
+            Block::RedTerracotta => vec![],
+            Block::BlackTerracotta => vec![],
+            Block::WhiteWool => vec![],
+            Block::OrangeWool => vec![],
+            Block::MagentaWool => vec![],
+            Block::LightBlueWool => vec![],
+            Block::YellowWool => vec![],
+            Block::LimeWool => vec![],
+            Block::PinkWool => vec![],
+            Block::GrayWool => vec![],
+            Block::LightGrayWool => vec![],
+            Block::CyanWool => vec![],
+            Block::PurpleWool => vec![],
+            Block::BlueWool => vec![],
+            Block::BrownWool => vec![],
+            Block::GreenWool => vec![],
+            Block::RedWool => vec![],
+            Block::BlackWool => vec![],
             Block::IronTrapdoor {
                 facing,
                 half,
                 open,
                 powered,
                 waterlogged,
-            } => {
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
-                <TrapdoorHalf as BlockProperty>::encode(*half, &mut props, "half");
-                <bool as BlockProperty>::encode(*open, &mut props, "open");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-                <bool as BlockProperty>::encode(*waterlogged, &mut props, "waterlogged");
-            }
+            } => vec![
+                ("facing", facing.to_string()),
+                ("half", half.to_string()),
+                ("open", open.to_string()),
+                ("powered", powered.to_string()),
+                ("waterlogged", waterlogged.to_string()),
+            ],
             Block::NoteBlock {
                 instrument,
                 note,
                 powered,
-            } => {
-                <Instrument as BlockProperty>::encode(*instrument, &mut props, "instrument");
-                <u8 as BlockProperty>::encode(*note, &mut props, "note");
-                <bool as BlockProperty>::encode(*powered, &mut props, "powered");
-            }
-            Block::Clay => {}
-            Block::GoldBlock => {}
-            Block::PackedIce => {}
-            Block::BoneBlock { axis } => {
-                <BlockAxis as BlockProperty>::encode(*axis, &mut props, "axis");
-            }
-            Block::IronBlock => {}
-            Block::SoulSand => {}
-            Block::Pumpkin => {}
-            Block::EmeraldBlock => {}
-            Block::HayBlock { axis } => {
-                <BlockAxis as BlockProperty>::encode(*axis, &mut props, "axis");
-            }
-            Block::Sand => {}
-            Block::StoneBricks => {}
+            } => vec![
+                ("instrument", instrument.to_string()),
+                ("note", note.to_string()),
+                ("powered", powered.to_string()),
+            ],
+            Block::Clay => vec![],
+            Block::GoldBlock => vec![],
+            Block::PackedIce => vec![],
+            Block::BoneBlock { axis } => vec![("axis", axis.to_string())],
+            Block::IronBlock => vec![],
+            Block::SoulSand => vec![],
+            Block::Pumpkin => vec![],
+            Block::EmeraldBlock => vec![],
+            Block::HayBlock { axis } => vec![("axis", axis.to_string())],
+            Block::Sand => vec![],
+            Block::StoneBricks => vec![],
             Block::EndPortalFrame { eye, facing } => {
-                <bool as BlockProperty>::encode(*eye, &mut props, "eye");
-                <BlockDirection as BlockProperty>::encode(*facing, &mut props, "facing");
+                vec![("eye", eye.to_string()), ("facing", facing.to_string())]
             }
         }
-        props
     }
     pub fn rotate(&mut self, amt: RotateAmt) {
         match self {
@@ -4005,7 +4133,7 @@ impl Block {
         }
     }
 }
-impl FromStr for BlockDirection {
+impl std::str::FromStr for BlockDirection {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4017,7 +4145,7 @@ impl FromStr for BlockDirection {
         })
     }
 }
-impl FromStr for BlockFacing {
+impl std::str::FromStr for BlockFacing {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4031,7 +4159,7 @@ impl FromStr for BlockFacing {
         })
     }
 }
-impl FromStr for LeverFace {
+impl std::str::FromStr for LeverFace {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4042,7 +4170,7 @@ impl FromStr for LeverFace {
         })
     }
 }
-impl FromStr for HopperFacing {
+impl std::str::FromStr for HopperFacing {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4055,7 +4183,7 @@ impl FromStr for HopperFacing {
         })
     }
 }
-impl FromStr for SlabType {
+impl std::str::FromStr for SlabType {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4066,7 +4194,7 @@ impl FromStr for SlabType {
         })
     }
 }
-impl FromStr for BlockAxis {
+impl std::str::FromStr for BlockAxis {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4077,7 +4205,7 @@ impl FromStr for BlockAxis {
         })
     }
 }
-impl FromStr for Instrument {
+impl std::str::FromStr for Instrument {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4108,7 +4236,7 @@ impl FromStr for Instrument {
         })
     }
 }
-impl FromStr for RedstoneWireSide {
+impl std::str::FromStr for RedstoneWireSide {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4119,7 +4247,7 @@ impl FromStr for RedstoneWireSide {
         })
     }
 }
-impl FromStr for TrapdoorHalf {
+impl std::str::FromStr for TrapdoorHalf {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
@@ -4129,7 +4257,7 @@ impl FromStr for TrapdoorHalf {
         })
     }
 }
-impl FromStr for ComparatorMode {
+impl std::str::FromStr for ComparatorMode {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {

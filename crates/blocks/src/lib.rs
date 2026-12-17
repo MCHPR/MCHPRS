@@ -1,12 +1,10 @@
 pub mod block_entities;
+pub mod block_state;
 pub mod blocks;
 mod generated;
 pub mod items;
 
-pub use mchprs_proc_macros::BlockProperty;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap};
-use std::str::FromStr;
 
 #[derive(PartialEq, Eq, Copy, Clone, Debug, Serialize, Deserialize, Hash)]
 pub struct BlockPos {
@@ -91,28 +89,6 @@ impl std::ops::Mul<i32> for BlockPos {
 impl std::fmt::Display for BlockPos {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "({}, {}, {})", self.x, self.y, self.z)
-    }
-}
-
-pub trait BlockProperty: Sized {
-    fn encode(self, props: &mut BTreeMap<&'static str, String>, name: &'static str);
-    fn decode(&mut self, props: &HashMap<&str, &str>, name: &str);
-}
-
-impl<T> BlockProperty for T
-where
-    T: ToString + FromStr,
-{
-    fn encode(self, props: &mut BTreeMap<&'static str, String>, name: &'static str) {
-        props.insert(name, self.to_string());
-    }
-
-    fn decode(&mut self, props: &HashMap<&str, &str>, name: &str) {
-        if let Some(&str) = props.get(name)
-            && let Ok(val) = str.parse()
-        {
-            *self = val;
-        }
     }
 }
 
