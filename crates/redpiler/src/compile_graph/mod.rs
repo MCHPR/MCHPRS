@@ -32,6 +32,7 @@ pub enum NodeType {
         instrument: Instrument,
         note: u8,
     },
+    CopperBulb,
 }
 
 impl NodeType {
@@ -72,6 +73,14 @@ impl NodeState {
             powered,
             repeater_locked: locked,
             output_strength: if powered { 15 } else { 0 },
+            ..Default::default()
+        }
+    }
+
+    pub fn copper_bulb(lit: bool, powered: bool) -> NodeState {
+        NodeState {
+            powered,
+            output_strength: if lit { 15 } else { 0 },
             ..Default::default()
         }
     }

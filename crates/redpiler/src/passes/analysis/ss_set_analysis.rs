@@ -217,5 +217,12 @@ fn evaluate(ty: &NodeType, state: &NodeState, default_input: SSSet, side_input: 
         NodeType::Wire => default_input,
         NodeType::Constant => SSSet::singleton(state.output_strength),
         NodeType::Button | NodeType::Lever | NodeType::PressurePlate => SSSet::BINARY,
+        NodeType::CopperBulb => {
+            if default_input.contains(0) && default_input != SSSet::ZERO {
+                SSSet::BINARY
+            } else {
+                SSSet::singleton(state.output_strength)
+            }
+        }
     }
 }

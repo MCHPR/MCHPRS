@@ -35,6 +35,7 @@ pub fn has_override(block: Block) -> bool {
             | Block::Composter { .. }
             | Block::Cake { .. }
             | Block::EndPortalFrame { .. }
+            | Block::CopperBulb { .. }
     )
 }
 
@@ -57,13 +58,8 @@ pub fn get_override(block: Block, world: &impl World, pos: BlockPos) -> u8 {
         Block::WaterCauldron { level } => level,
         Block::Composter { level } => level,
         Block::Cake { bites } => 14 - 2 * bites,
-        Block::EndPortalFrame { eye, .. } => {
-            if eye {
-                15
-            } else {
-                0
-            }
-        }
+        Block::EndPortalFrame { eye, .. } => super::bool_to_ss(eye),
+        Block::CopperBulb { lit, .. } => super::bool_to_ss(lit),
         _ => unreachable!("Block does not override comparators"),
     }
 }

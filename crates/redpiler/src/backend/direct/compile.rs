@@ -129,6 +129,7 @@ fn compile_node(
             });
             NodeType::NoteBlock { noteblock_id }
         }
+        CNodeType::CopperBulb => NodeType::CopperBulb,
     };
 
     Node {

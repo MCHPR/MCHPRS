@@ -3,8 +3,47 @@ use mchprs_world::TickPriority;
 use super::node::{NodeId, NodeType};
 use super::*;
 
+pub(super) fn update_outgoing(
+    node_id: NodeId,
+    old_power: u8,
+    new_power: u8,
+    forward_links: &ForwardLinks,
+    scheduler: &mut TickScheduler,
+    noteblock_info: &mut [NoteBlockInfo],
+    nodes: &mut Nodes,
+) {
+    for forward_link in forward_links.get(&nodes[node_id].fwd_link_range) {
+        let side = forward_link.side();
+        let distance = forward_link.ss();
+        let update = forward_link.node();
+
+        let update_ref = &mut nodes[update];
+        let inputs = if side {
+            &mut update_ref.side_inputs
+        } else {
+            &mut update_ref.default_inputs
+        };
+
+        let old_power = old_power.saturating_sub(distance);
+        let new_power = new_power.saturating_sub(distance);
+
+        if old_power == new_power {
+            continue;
+        }
+
+        // Safety: signal strength is never larger than 15
+        unsafe {
+            *inputs.ss_counts.get_unchecked_mut(old_power as usize) -= 1;
+            *inputs.ss_counts.get_unchecked_mut(new_power as usize) += 1;
+        }
+
+        update::update_node(forward_links, scheduler, noteblock_info, nodes, update);
+    }
+}
+
 #[inline(always)]
 pub(super) fn update_node(
+    forward_links: &ForwardLinks,
     scheduler: &mut TickScheduler,
     noteblock_info: &mut [NoteBlockInfo],
     nodes: &mut Nodes,
@@ -77,13 +116,13 @@ pub(super) fn update_node(
             if lit && !should_be_lit {
                 schedule_tick(scheduler, node_id, node, 2, TickPriority::Normal);
             } else if !lit && should_be_lit {
-                set_node(node, true);
+                set_leaf_node(node, true);
             }
         }
         NodeType::Trapdoor => {
             let should_be_powered = get_bool_input(node);
             if node.powered != should_be_powered {
-                set_node(node, should_be_powered);
+                set_leaf_node(node, should_be_powered);
             }
         }
         NodeType::Wire => {
@@ -96,12 +135,47 @@ pub(super) fn update_node(
         NodeType::NoteBlock { noteblock_id } => {
             let should_be_powered = get_bool_input(node);
             if node.powered != should_be_powered {
-                set_node(node, should_be_powered);
+                set_leaf_node(node, should_be_powered);
                 if should_be_powered {
                     noteblock_info[noteblock_id as usize].pending = true;
                 }
             }
         }
+        NodeType::CopperBulb => {
+            let should_be_powered = get_bool_input(node);
+            if node.powered != should_be_powered {
+                set_leaf_node(node, should_be_powered);
+                if should_be_powered {
+                    let old_power = node.output_power;
+                    // Toggle the output
+                    let new_power = bool_to_ss(old_power == 0);
+
+                    node.output_power = new_power;
+
+                    update_outgoing(
+                        node_id,
+                        old_power,
+                        new_power,
+                        forward_links,
+                        scheduler,
+                        noteblock_info,
+                        nodes,
+                    );
+                }
+            }
+        }
         _ => {} // unreachable!("Node {:?} should not be updated!", node.ty),
     }
+}
+
+/// Set node for use in `update`. None of the nodes here have usable output power,
+/// so this function does not set that.
+fn set_leaf_node(node: &mut Node, powered: bool) {
+    node.powered = powered;
+    node.changed = true;
+}
+
+fn set_node_locked(node: &mut Node, locked: bool) {
+    node.locked = locked;
+    node.changed = true;
 }
